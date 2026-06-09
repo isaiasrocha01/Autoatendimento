@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel do Escrevente - Cartório Autoatendimento</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard">
+        <aside class="sidebar">
+            <h2>CARTÓRIO DIGITAL</h2>
+            <nav>
+                <ul>
+                    <li><a href="#" onclick="showSection('cadastroCertidaoSection', 'Cadastro de Certidões')">Cadastro de Certidões</a></li>
+                    <li><a href="#" onclick="showSection('pedidosCertidaoSection', 'Pedidos de Certidões')">Pedidos de Certidões</a></li>
+                    <li><a href="#" onclick="logout()">Sair</a></li>
+                </ul>
+            </nav>
+        </aside>
+        <main class="main-content">
+            <h1 id="dashboardTitle"></h1>
+
+            <!-- Seção de Cadastro de Certidões -->
+            <div id="cadastroCertidaoSection">
+            <div class="card">
+                <form id="certidaoForm">
+                    <input type="hidden" id="editId">
+                    <div class="form-group">
+                        <label>Tipo da Certidão</label>
+                        <select id="tipo" onchange="toggleRegistrados()" required>
+                            <option value="Nascimento">Nascimento</option>
+                            <option value="Casamento">Casamento</option>
+                            <option value="Óbito">Óbito</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label id="labelReg1">Nome do Registrado</label>
+                        <input type="text" id="registrado1" required>
+                    </div>
+                    <div class="form-group hidden" id="divReg2">
+                        <label>Registrado 2 (Cônjuge)</label>
+                        <input type="text" id="registrado2">
+                    </div>
+                    <div style="display: flex; gap: 10px;">
+                        <div class="form-group" style="flex: 1;">
+                            <label>Livro</label>
+                            <input type="text" id="livro" required>
+                        </div>
+                        <div class="form-group" style="flex: 1;">
+                            <label>Folha</label>
+                            <input type="text" id="folha" required>
+                        </div>
+                        <div class="form-group" style="flex: 1;">
+                            <label>Termo</label>
+                            <input type="text" id="termo" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Situação</label>
+                        <select id="status" required>
+                            <option value="Apto">Apto para emissão</option>
+                            <option value="Inapto">Inapto para emissão</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Salvar Registro</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h3>Registros Cadastrados</h3>
+                <input type="text" id="search" placeholder="Pesquisar por nome..." style="margin-bottom: 15px;" onkeyup="renderTable()">
+                <div class="table-responsive">
+                    <table id="certidaoTable">
+                        <thead><tr><th>Tipo</th><th>Registrado(s)</th><th>Livro/Fl/Termo</th><th>Status</th><th>Ações</th></tr></thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+            </div>
+
+            <!-- Seção de Pedidos de Certidões -->
+            <div id="pedidosCertidaoSection" class="hidden">
+                <div class="card">
+                    <h3>Histórico de Pedidos de Certidões</h3>
+                    <div class="table-responsive">
+                        <table id="pedidosTable">
+                            <thead>
+                                <tr>
+                                    <th>Cliente</th>
+                                    <th>CPF</th>
+                                    <th>Tipo</th>
+                                    <th>Registrado</th>
+                                    <th>Livro/Fl/Termo</th>
+                                    <th>Status Consulta</th>
+                                    <th>Data Consulta</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="painel.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consulta de Certidão - Cartório Autoatendimento</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Bibliotecas Externas -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+    <button onclick="sair()" class="btn btn-danger" style="position: fixed; top: 20px; right: 20px; z-index: 1000;">Sair</button>
+    <div class="container">
+        <div class="card" id="searchArea">
+            <h2 style="color: var(--primary-color);">Painel Cliente - Consultar Certidão</h2>
+            <form id="consultaForm">
+                <div class="form-group">
+                    <label>Tipo da Certidão</label>
+                    <select id="conTipo" required>
+                        <option value="Nascimento">Nascimento</option>
+                        <option value="Casamento">Casamento</option>
+                        <option value="Óbito">Óbito</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Nome do Registrado</label>
+                    <input type="text" id="conNome" required>
+                </div>
+                <div style="display: flex; gap: 10px;">
+                    <input type="text" id="conLivro" placeholder="Livro" required>
+                    <input type="text" id="conFolha" placeholder="Folha" required>
+                    <input type="text" id="conTermo" placeholder="Termo" required>
+                </div>
+                <br>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Consultar</button>
+            </form>
+        </div>
+
+        <div id="resultadoArea" class="hidden">
+            <div id="statusMsg" class="result-box"></div>
+            
+            <div id="pagamentoArea" class="card hidden" style="text-align: center;">
+                <h3>Pagamento da Taxa de Emissão</h3>
+                <p>Valor: <strong>R$ 43,86</strong></p>
+                <div id="qrcode"></div>
+                <p style="word-break: break-all; font-family: monospace; font-size: 0.8rem; background: #eee; padding: 10px;">
+                    00020126360014BR.GOV.BCB.PIX011412345678000195520400005303986540550.005802BR5913CARTORIO DIGITAL6008BRASILIA62070503***6304E2CA
+                </p>
+                <button class="btn btn-success" id="btnPagar">Simular Pagamento</button>
+            </div>
+
+            <div id="timerArea" class="card hidden" style="text-align: center;">
+                <h3>Processando...</h3>
+                <p id="timerMsg">Seu documento será liberado em 10 segundos</p>
+            </div>
+            
+            <br>
+            <button class="btn btn-primary" onclick="location.reload()">Nova Consulta</button>
+        </div>
+    </div>
+    <script src="consulta.js"></script>
+</body>
+</html>

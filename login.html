@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Operador - Cartório Autoatendimento</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-container">
+    <button onclick="sair()" class="btn btn-danger" style="position: fixed; top: 20px; right: 20px; z-index: 1000;">Sair</button>
+    <div class="card" style="width: 100%; max-width: 400px;">
+        <h2 style="text-align: center; color: var(--primary-color); margin-bottom: 20px;">Acesso ao Sistema</h2>
+        <form id="loginForm">
+            <div class="form-group">
+                <label>Usuário</label>
+                <input type="text" id="username" required placeholder="admin ou escrevente1">
+            </div>
+            <div class="form-group">
+                <label>Senha</label>
+                <input type="password" id="password" required>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Entrar</button>
+        </form>
+    </div>
+    <script src="login.js"></script>
+</body>
+</html>

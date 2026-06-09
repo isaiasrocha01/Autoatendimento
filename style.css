@@ -1,0 +1,167 @@
+:root {
+    --primary-color: #004a99;
+    --secondary-color: #f8f9fa;
+    --accent-color: #007bff;
+    --success-color: #28a745;
+    --danger-color: #dc3545;
+    --text-color: #333;
+    --sidebar-width: 250px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #e9ecef;
+    color: var(--text-color);
+}
+
+/* Utilitários */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.card {
+    background: white;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+}
+
+.hidden { display: none !important; }
+
+/* Botões */
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-primary { background: var(--primary-color); color: white; }
+.btn-primary:hover { background: #003366; }
+.btn-danger { background: var(--danger-color); color: white; }
+.btn-success { background: var(--success-color); color: white; }
+
+/* Formulários */
+.form-group { margin-bottom: 15px; }
+.form-group label { display: block; margin-bottom: 5px; font-weight: bold; }
+input, select, textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+/* Login Page */
+.login-container {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Painel Administrativo */
+.dashboard {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: var(--sidebar-width);
+    background: var(--primary-color);
+    color: white;
+    padding: 20px;
+}
+
+.sidebar h2 { margin-bottom: 30px; font-size: 1.2rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px; }
+.sidebar nav ul { list-style: none; }
+.sidebar nav ul li { margin-bottom: 15px; }
+.sidebar nav ul li a { color: white; text-decoration: none; }
+
+.main-content {
+    flex: 1;
+    padding: 30px;
+    background: #f4f7f6;
+}
+
+/* Tabelas */
+.table-responsive { overflow-x: auto; }
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+th, td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+th { background: #f8f9fa; }
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .dashboard { flex-direction: column; }
+    .sidebar { width: 100%; }
+    .sidebar-width { width: 100%; }
+}
+
+/* Alertas de Resultado */
+.result-box {
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+    margin-top: 20px;
+    font-weight: bold;
+}
+
+.result-inapto { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+.result-apto { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+
+/* QR Code Area */
+#qrcode {
+    display: flex;
+    justify-content: center;
+    margin: 20px 0;
+}
+
+/* Estilos para a Landing Page */
+.landing-card {
+    width: 100%;
+    max-width: 650px;
+    padding: 3rem;
+}
+
+.main-buttons {
+    display: flex;
+    gap: 25px;
+    justify-content: center;
+}
+
+.btn-big {
+    padding: 50px 20px;
+    font-size: 1.3rem;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+@media (max-width: 600px) {
+    .main-buttons { flex-direction: column; }
+}
